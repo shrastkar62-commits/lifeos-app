@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111525">
+    <title>LifeOS | Personal Life Management</title>
+    <link rel="stylesheet" href="/static/styleL.css">
+</head>
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">L</div>
+                <div>
+                    <h2>LifeOS</h2>
+                    <span>Personal Workspace</span>
+                </div>
+            </div>
+
+            <nav class="navigation">
+                <button class="nav-item active" data-page="dashboard">
+                    <span>⌂</span>
+                    <span data-i18n="dashboard">داشبورد</span>
+                </button>
+                <button class="nav-item" data-page="tasks">
+                    <span>✓</span>
+                    <span data-i18n="tasks">وظایف</span>
+                </button>
+                <button class="nav-item" data-page="planner">
+                    <span>▦</span>
+                    <span data-i18n="planner">برنامه‌ریز</span>
+                </button>
+                <button class="nav-item" data-page="files">
+                    <span>▤</span>
+                    <span data-i18n="files">فایل‌ها</span>
+                </button>
+                <button class="nav-item" data-page="journal">
+                    <span>✎</span>
+                    <span data-i18n="journal">دفتر شخصی</span>
+                </button>
+                <button class="nav-item" data-page="analytics">
+                    <span>▥</span>
+                    <span data-i18n="analytics">آمار و تحلیل</span>
+                </button>
+                <button class="nav-item" data-page="assistant">
+                    <span>✧</span>
+                    <span data-i18n="assistant">دستیار هوشمند</span>
+                </button>
+                <button class="nav-item" data-page="settings">
+                    <span>⚙</span>
+                    <span data-i18n="settings">تنظیمات</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span>✦</span>
+                    <p data-i18n="sidebarQuote">قدم‌های کوچک، تغییرهای بزرگ.</p>
+                </div>
+                <span class="version">LIFEOS · VERSION 1.0</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-button" id="menuButton" aria-label="Menu">☰</button>
+                    <div>
+                        <h1 id="pageTitle">داشبورد</h1>
+                        <p id="currentDate"></p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" id="themeToggle" title="Theme">☼</button>
+                    <button class="icon-button" id="quickAssistant" title="Assistant">✧</button>
+                    <button class="primary-button" id="quickAddTask">
+                        <span>＋</span>
+                        <span data-i18n="newTask">وظیفه جدید</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-container">
+
+                <section class="page-section active" id="page-dashboard">
+                    <div class="welcome-row">
+                        <div>
+                            <span class="eyebrow" data-i18n="workspace">YOUR PERSONAL SPACE</span>
+                            <h2 data-i18n="welcome">به فضای خودت خوش آمدی.</h2>
+                            <p data-i18n="welcomeSubtitle">اینجا همه چیز برای مدیریت بهتر روزت کنار هم قرار دارد.</p>
+                        </div>
+                        <div class="welcome-decoration">✦</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <span data-i18n="totalTasks">کل وظایف</span>
+                            <strong id="totalTasks">0</strong>
+                            <small data-i18n="allYourTasks">تمام وظایف ثبت‌شده</small>
+                        </article>
+                        <article class="stat-card">
+                            <span data-i18n="completedTasks">انجام‌شده</span>
+                            <strong id="completedTasks">0</strong>
+                            <small data-i18n="finishedTasks">وظایف تکمیل‌شده</small>
+                        </article>
+                        <article class="stat-card">
+                            <span data-i18n="pendingTasks">باقی‌مانده</span>
+                            <strong id="pendingTasks">0</strong>
+                            <small data-i18n="waitingTasks">وظایف در انتظار</small>
+                        </article>
+                        <article class="stat-card">
+                            <span data-i18n="completionRate">درصد پیشرفت</span>
+                            <strong id="completionRate">0%</strong>
+                            <small data-i18n="yourProgress">میزان پیشرفت تو</small>
+                        </article>
+                    </div>
+
+                                        <div class="dashboard-grid">
+                        <section class="panel tasks-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow" data-i18n="overview">OVERVIEW</span>
+                                    <h3 data-i18n="todayTasks">وظایف امروز</h3>
+                                </div>
+                                <button class="text-button" data-go="tasks" data-i18n="viewAll">مشاهده همه</button>
+                            </div>
+                            <div id="dashboardTasks" class="task-list">
+                                <div class="empty-state" data-i18n="noTasks">هنوز وظیفه‌ای ثبت نشده است.</div>
+                            </div>
+                        </section>
+
+                        <section class="panel progress-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY</span>
+                                    <h3 data-i18n="progress">پیشرفت تو</h3>
+                                </div>
+                            </div>
+                            <div class="progress-circle" id="progressCircle">
+                                <div>
+                                    <strong id="progressNumber">0%</strong>
+                                    <span data-i18n="completed">تکمیل‌شده</span>
+                                </div>
+                            </div>
+                            <p class="muted-text" data-i18n="progressDescription">
+                                هر وظیفه کوچک، یک قدم به جلو است.
+                            </p>
+                        </section>
+
+                        <section class="panel quote-panel">
+                            <span class="eyebrow" data-i18n="dailyInspiration">DAILY INSPIRATION</span>
+                            <div class="quote-symbol">“</div>
+                            <h3 id="dailyQuote">از قدم‌های کوچک نترس؛ مسیر با آن‌ها ساخته می‌شود.</h3>
+                            <span class="quote-author">LIFEOS</span>
+                        </section>
+
+                        <section class="panel assistant-preview">
+                            <div class="panel-heading">
+                                <div>
+                                    <span class="eyebrow">LIFEOS AI</span>
+                                    <h3 data-i18n="smartCompanion">همراه هوشمند</h3>
+                                </div>
+                                <span class="status-dot"></span>
+                            </div>
+                            <p data-i18n="assistantDescription">
+                                برای مرتب‌کردن برنامه‌ها و فکرهایت از دستیار کمک بگیر.
+                            </p>
+                            <button class="secondary-button" data-go="assistant" data-i18n="openAssistant">
+                                باز کردن دستیار
+                            </button>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="page-section" id="page-tasks">
+                    <div class="section-intro">
+                        <span class="eyebrow">TASK MANAGEMENT</span>
+                        <h2 data-i18n="manageTasks">مدیریت وظایف</h2>
+                        <p data-i18n="manageTasksDescription">وظایفت را ثبت کن، اولویت بده و پیشرفتت را دنبال کن.</p>
+                    </div>
+
+                    <section class="panel form-panel">
+                        <div class="panel-heading">
+                            <h3 data-i18n="addNewTask">افزودن وظیفه جدید</h3>
+                        </div>
+
+                        <form id="taskForm">
+                            <div class="form-grid">
+                                <label class="field full-field">
+                                    <span data-i18n="taskTitle">عنوان وظیفه</span>
+                                    <input type="text" id="taskTitle" name="title"
+                                           placeholder="مثلاً مطالعه فصل دوم فیزیک" required maxlength="200">
+                                </label>
+
+                                <label class="field">
+                                    <span data-i18n="taskDate">تاریخ</span>
+                                    <input type="text" id="taskDate" name="date"
+                                           placeholder="1405/10/07 یا 2026-12-28">
+                                </label>
+
+                                <label class="field">
+                                    <span data-i18n="priority">اولویت</span>
+                                    <select id="taskPriority" name="priority">
+                                        <option value="1" data-i18n="priorityLow">کم</option>
+                                        <option value="2" data-i18n="priorityNormal">معمولی</option>
+                                        <option value="3" selected data-i18n="priorityMedium">متوسط</option>
+                                        <option value="4" data-i18n="priorityHigh">زیاد</option>
+                                        <option value="5" data-i18n="priorityUrgent">ضروری</option>
+                                    </select>
+                                </label>
+                            </div>
+
+                            <div class="form-footer">
+                                <p id="taskFormMessage" class="form-message"></p>
+                                <button type="submit" class="primary-button">
+                                    <span>＋</span>
+                                    <span data-i18n="saveTask">ثبت وظیفه</span>
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3 data-i18n="yourTasks">فهرست وظایف</h3>
+                            <select id="taskFilter" class="compact-select">
+                                <option value="all" data-i18n="filterAll">همه</option>
+                                <option value="pending" data-i18n="filterPending">در انتظار</option>
+                                <option value="completed" data-i18n="filterCompleted">انجام‌شده</option>
+                            </select>
+                        </div>
+                        <div id="tasksList" class="task-list">
+                            <div class="empty-state" data-i18n="noTasks">هنوز وظیفه‌ای ثبت نشده است.</div>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="page-section" id="page-planner">
+                    <div class="section-intro">
+                        <span class="eyebrow">SMART PLANNER</span>
+                        <h2 data-i18n="plannerTitle">برنامه‌ریز شخصی</h2>
+                        <p data-i18n="plannerDescription">برنامه روزانه‌ات را در یک نگاه مدیریت کن.</p>
+                    </div>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3 data-i18n="scheduledTasks">وظایف برنامه‌ریزی‌شده</h3>
+                            <span class="soft-label" data-i18n="basedOnDates">بر اساس تاریخ وظایف</span>
+                        </div>
+                        <div id="plannerList" class="planner-list">
+                            <div class="empty-state" data-i18n="plannerEmpty">با ثبت تاریخ برای وظایفت، برنامه‌ات اینجا نمایش داده می‌شود.</div>
+                        </div>
+                    </section>
+                </section>
+                                <section class="page-section" id="page-files">
+                    <div class="section-intro">
+                        <span class="eyebrow">SMART INBOX</span>
+                        <h2 data-i18n="myFiles">فضای فایل‌های من</h2>
+                        <p data-i18n="filesDescription">فایل‌ها، تصاویر، ویدئوها و یادداشت‌هایت را یک‌جا نگه دار.</p>
+                    </div>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3 data-i18n="uploadFiles">بارگذاری فایل</h3>
+                        </div>
+                        <form id="uploadForm">
+                            <label class="upload-zone" for="fileInput">
+                                <span class="upload-icon">↑</span>
+                                <strong data-i18n="chooseFiles">برای انتخاب فایل کلیک کن</strong>
+                                <small data-i18n="fileTypes">تصویر، ویدئو، صوت و اسناد</small>
+                                <input type="file" id="fileInput" name="files" multiple>
+                            </label>
+                            <div class="form-footer">
+                                <p id="uploadMessage" class="form-message"></p>
+                                <button type="submit" class="primary-button" data-i18n="upload">بارگذاری</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3 data-i18n="savedFiles">فایل‌های ذخیره‌شده</h3>
+                        </div>
+                        <div id="filesList" class="files-grid">
+                            <div class="empty-state" data-i18n="noFiles">هنوز فایلی بارگذاری نشده است.</div>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="page-section" id="page-journal">
+                    <div class="section-intro">
+                        <span class="eyebrow">MIND SPACE</span>
+                        <h2 data-i18n="journalTitle">دفتر شخصی من</h2>
+                        <p data-i18n="journalDescription">برای فکرها، اتفاق‌ها و احساساتت فضایی داشته باش.</p>
+                    </div>
+
+                    <section class="panel">
+                        <form id="journalForm">
+                            <label class="field">
+                                <span data-i18n="entryTitle">عنوان یادداشت</span>
+                                <input type="text" id="journalTitle" placeholder="عنوان یادداشت..." maxlength="150">
+                            </label>
+
+                            <label class="field">
+                                <span data-i18n="yourMood">حال امروزت</span>
+                                <select id="journalMood">
+                                    <option value="happy" data-i18n="moodHappy">خوب و پرانرژی</option>
+                                    <option value="calm" data-i18n="moodCalm">آرام</option>
+                                    <option value="normal" data-i18n="moodNormal">معمولی</option>
+                                    <option value="tired" data-i18n="moodTired">خسته</option>
+                                    <option value="stressed" data-i18n="moodStressed">پراسترس</option>
+                                </select>
+                            </label>
+
+                            <label class="field">
+                                <span data-i18n="writeThoughts">یادداشتت</span>
+                                <textarea id="journalContent" rows="6"
+                                          placeholder="هر چیزی که دوست داری بنویس..." required></textarea>
+                            </label>
+
+                            <div class="form-footer">
+                                <p id="journalMessage" class="form-message"></p>
+                                <button type="submit" class="primary-button" data-i18n="saveEntry">ذخیره یادداشت</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3 data-i18n="pastEntries">یادداشت‌های قبلی</h3>
+                        </div>
+                        <div id="journalList" class="journal-list">
+                            <div class="empty-state" data-i18n="noEntries">هنوز یادداشتی ثبت نشده است.</div>
+                        </div>
+                    </section>
+
+                    <section class="panel breathing-panel">
+                        <div>
+                            <span class="eyebrow">MINDFUL MOMENT</span>
+                            <h3 data-i18n="breathingTitle">یک مکث کوتاه</h3>
+                            <p data-i18n="breathingDescription">چند لحظه برای آرام‌شدن و تمرکز دوباره وقت بگذار.</p>
+                        </div>
+                        <div class="breathing-area">
+                            <div class="breathing-circle" id="breathingCircle">
+                                <span id="breathingText" data-i18n="ready">آماده‌ای؟</span>
+                            </div>
+                            <button type="button" class="secondary-button" id="breathingButton" data-i18n="startBreathing">
+                                شروع تمرین
+                            </button>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="page-section" id="page-analytics">
+                    <div class="section-intro">
+                        <span class="eyebrow">PERSONAL ANALYTICS</span>
+                        <h2 data-i18n="analyticsTitle">آمار و تحلیل</h2>
+                        <p data-i18n="analyticsDescription">نگاهی به روند انجام وظایف و پیشرفتت.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <span data-i18n="totalTasks">کل وظایف</span>
+                            <strong id="analyticsTotal">0</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span data-i18n="completedTasks">انجام‌شده</span>
+                            <strong id="analyticsCompleted">0</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span data-i18n="pendingTasks">باقی‌مانده</span>
+                            <strong id="analyticsPending">0</strong>
+                        </article>
+                        <article class="stat-card">
+                            <span data-i18n="completionRate">درصد پیشرفت</span>
+                            <strong id="analyticsRate">0%</strong>
+                        </article>
+                    </div>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <h3 data-i18n="taskOverview">نمای کلی وظایف</h3>
+                        </div>
+                        <div class="analytics-bars" id="analyticsBars"></div>
+                    </section>
+                </section>
+                                <section class="page-section" id="page-assistant">
+                    <div class="section-intro">
+                        <span class="eyebrow">LIFEOS INTELLIGENCE</span>
+                        <h2 data-i18n="assistantTitle">دستیار هوشمند</h2>
+                        <p data-i18n="assistantPageDescription">برای برنامه‌ریزی و مرتب‌کردن کارهایت از دستیار کمک بگیر.</p>
+                    </div>
+
+                    <section class="panel chat-panel">
+                        <div class="chat-header">
+                            <div class="assistant-avatar">✧</div>
+                            <div>
+                                <h3>LifeOS Assistant</h3>
+                                <span class="assistant-status" data-i18n="assistantReady">آماده پاسخ‌گویی</span>
+                            </div>
+                        </div>
+
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message assistant-message">
+                                <div class="message-avatar">✧</div>
+                                <div class="message-content" data-i18n="assistantWelcome">
+                                    سلام! می‌توانی درباره برنامه‌ریزی، وظایف و مدیریت روزت از من کمک بگیری.
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="assistantForm" class="chat-input-area">
+                            <input type="text" id="assistantInput"
+                                   placeholder="پیامت را بنویس..."
+                                   data-i18n-placeholder="assistantPlaceholder"
+                                   autocomplete="off" required>
+                            <button type="submit" class="primary-button" aria-label="Send">↑</button>
+                        </form>
+                        <p class="assistant-disclaimer" data-i18n="assistantDisclaimer">
+                            پاسخ‌های پایه درون برنامه ارائه می‌شوند. اتصال به هوش مصنوعی آنلاین به تنظیم API نیاز دارد.
+                        </p>
+                    </section>
+                </section>
+
+                <section class="page-section" id="page-settings">
+                    <div class="section-intro">
+                        <span class="eyebrow">PERSONALIZATION</span>
+                        <h2 data-i18n="settingsTitle">تنظیمات فضای شخصی</h2>
+                        <p data-i18n="settingsDescription">ظاهر و نحوه نمایش برنامه را مطابق سلیقه‌ات تنظیم کن.</p>
+                    </div>
+
+                    <section class="panel settings-panel">
+                        <div class="setting-row">
+                            <div>
+                                <h3 data-i18n="languageSetting">زبان برنامه</h3>
+                                <p data-i18n="languageDescription">زبان فارسی یا انگلیسی را انتخاب کن.</p>
+                            </div>
+                            <select id="languageSetting">
+                                <option value="fa">فارسی</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3 data-i18n="calendarSetting">تقویم</h3>
+                                <p data-i18n="calendarDescription">نوع تقویم مورد استفاده را انتخاب کن.</p>
+                            </div>
+                            <select id="calendarSetting">
+                                <option value="jalali" data-i18n="jalaliCalendar">شمسی</option>
+                                <option value="gregorian" data-i18n="gregorianCalendar">میلادی</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3 data-i18n="themeSetting">پوسته برنامه</h3>
+                                <p data-i18n="themeDescription">حالت تاریک یا روشن را انتخاب کن.</p>
+                            </div>
+                            <select id="themeSetting">
+                                <option value="dark" data-i18n="darkTheme">تاریک</option>
+                                <option value="light" data-i18n="lightTheme">روشن</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3 data-i18n="notificationsSetting">اعلان‌ها</h3>
+                                <p data-i18n="notificationsDescription">برای یادآوری وظایف اجازه اعلان بده.</p>
+                            </div>
+                            <button type="button" class="secondary-button" id="notificationButton"
+                                    data-i18n="enableNotifications">فعال‌سازی اعلان‌ها</button>
+                        </div>
+
+                        <div class="setting-row">
+                            <div>
+                                <h3 data-i18n="musicSetting">موسیقی پس‌زمینه</h3>
+                                <p data-i18n="musicDescription">موسیقی دلخواهت را انتخاب و کنترل کن.</p>
+                            </div>
+                            <button type="button" class="secondary-button" id="musicToggle"
+                                    data-i18n="openMusic">باز کردن پخش‌کننده</button>
+                        </div>
+
+                        <div class="setting-row setting-save">
+                            <p id="settingsMessage" class="form-message"></p>
+                            <button type="button" class="primary-button" id="saveSettings"
+                                    data-i18n="saveSettings">ذخیره تنظیمات</button>
+                        </div>
+                    </section>
+
+                    <section class="panel music-panel" id="musicPanel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">AMBIENT SPACE</span>
+                                <h3 data-i18n="musicPlayer">پخش‌کننده موسیقی</h3>
+                            </div>
+                            <button type="button" class="icon-button" id="closeMusic" aria-label="Close">×</button>
+                        </div>
+
+                        <label class="field">
+                            <span data-i18n="chooseAudio">انتخاب فایل صوتی از دستگاه</span>
+                            <input type="file" id="musicFile" accept="audio/*">
+                        </label>
+
+                        <div class="music-controls">
+                            <button type="button" class="secondary-button" id="musicPlay" data-i18n="play">پخش</button>
+                            <button type="button" class="secondary-button" id="musicPause" data-i18n="pause">توقف موقت</button>
+                            <button type="button" class="secondary-button" id="musicStop" data-i18n="stop">قطع</button>
+                        </div>
+
+                        <label class="field volume-field">
+                            <span data-i18n="volume">بلندی صدا</span>
+                            <input type="range" id="musicVolume" min="0" max="1" step="0.05" value="0.35">
+                        </label>
+
+                        <audio id="backgroundAudio" loop></audio>
+                        <p id="musicMessage" class="form-message"></p>
+                    </section>
+                </section>
+                            </div>
+
+            <footer class="app-footer">
+                <span>LifeOS © 2026</span>
+                <span data-i18n="footerText">ساخته‌شده برای مدیریت بهتر زندگی</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
